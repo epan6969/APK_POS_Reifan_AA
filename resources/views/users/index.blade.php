@@ -39,7 +39,7 @@
                     <td>{{ $users->firstItem() + $loop->index }}</td>
                     <td>{{ $user->name }}</td>
                     <td>{{ $user->email }}</td>
-                    <td>{{ $user->role->name }}</td>
+                    <td>{{ $user->role->nama }}</td>
                     <td>
                         <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-sm btn-warning"
                             class="btn btn-sm btn-warning">
