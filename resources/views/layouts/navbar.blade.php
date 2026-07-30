@@ -18,6 +18,9 @@
         <li class="nav-item">
           <a class="nav-link {{ Request::is('penjualan')? 'active' : '' }}" href="{{ route('penjualan.index') }}">Penjualan</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link {{ Request::is('jenis')? 'active' : '' }}" href="{{ route('jenis.index') }}">Jenis</a>
+        </li>
       </ul>
       <form class="position-absolute top-50 start-100 translate-middle" action="{{ route('logout') }}" method="POST">
         @csrf

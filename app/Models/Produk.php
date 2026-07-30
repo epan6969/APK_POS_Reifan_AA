@@ -12,6 +12,7 @@ class Produk extends Model
 
     protected $fillable = [
         'user_id',
+        'jenis_id',
         'foto',
         'nama',
         'harga_beli',
@@ -25,6 +26,12 @@ class Produk extends Model
     public function itempenjualan()
         {
             return $this->belongsTo(ItemPenjualan::class, 'produk_id');
+            
+        }
+    
+     public function jenis()
+        {
+            return $this->belongsTo(Jenis::class, 'produk_id');
             
         }
     
