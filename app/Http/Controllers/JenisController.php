@@ -13,9 +13,12 @@ class JenisController extends Controller
      */
     public function index()
     {
-        $jenis = Jenis::where('user_id', Auth::id())
+        $jenis = Jenis::when(request('search'), function ($query) {
+                $query->where('nama_jenis', 'like', '%' . request('search') . '%');
+            })
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         return view('jenis.index', compact('jenis'));
     }
@@ -50,29 +53,29 @@ class JenisController extends Controller
     /**
      * Tampilkan detail jenis (opsional, jarang dipakai untuk data master).
      */
-    public function show(Jenis $jeni)
+    public function show(Jenis $jenis)
     {
-        return view('jenis.show', compact('jeni'));
+        return view('jenis.show', compact('jenis'));
     }
 
     /**
      * Tampilkan form edit jenis.
      */
-    public function edit(Jenis $jeni)
-    {
-        return view('jenis.edit', compact('jeni'));
-    }
+   public function edit(Jenis $jenis)
+{
+    return view('jenis.edit', compact('jenis'));
+}
 
     /**
      * Update data jenis.
      */
-    public function update(Request $request, Jenis $jeni)
+    public function update(Request $request, Jenis $jenis)
     {
         $validated = $request->validate([
             'nama_jenis' => 'required|string|max:255',
         ]);
 
-        $jeni->update([
+        $jenis->update([
             'nama_jenis' => $validated['nama_jenis'],
         ]);
 
@@ -84,9 +87,9 @@ class JenisController extends Controller
     /**
      * Hapus data jenis.
      */
-    public function destroy(Jenis $jeni)
+    public function destroy(Jenis $jenis)
     {
-        $jeni->delete();
+        $jenis->delete();
 
         return redirect()
             ->route('jenis.index')

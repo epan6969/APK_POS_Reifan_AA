@@ -40,37 +40,39 @@ class ProdukController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        $this->authorize('create', Produk::class);
+   public function create()
+{
+    $this->authorize('create', Produk::class);
 
-        return view('produk.create');
-    }
+    $jenis = Jenis::all(); // sesuaikan nama model, lihat step 4 kalau belum ada
+
+    return view('produk.create', compact('jenis'));
+}
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(StoreRequest $request)
-    {
-        $this->authorize('create', Produk::class);
+{
+    $this->authorize('create', Produk::class);
 
-        $dataReq = $request->validated();
+    $dataReq = $request->validated();
 
-        $data['user_id'] = Auth::id();
-        $data['nama'] = $dataReq['name'];
-        $data['harga_beli'] = $dataReq['purchase_price'];
-        $data['harga_jual'] = $dataReq['selling_price'];
-        $data['stok'] = $dataReq['stock'] ?? true;
+    $data['user_id'] = Auth::id();
+    $data['jenis_id'] = $dataReq['jenis_id'];
+    $data['nama'] = $dataReq['name'];
+    $data['harga_beli'] = $dataReq['purchase_price'];
+    $data['harga_jual'] = $dataReq['selling_price'];
+    $data['stok'] = $dataReq['stock'] ?? true;
 
-        if ($request->hasFile('foto')) {
-            $data['foto'] = $request->file('foto')->store('products', 'public');
-        }
-
-        Produk::create($data);
-
-        return redirect()->route('produk.index')->with('success', 'Produk created successfully.');
+    if ($request->hasFile('foto')) {
+        $data['foto'] = $request->file('foto')->store('products', 'public');
     }
 
+    Produk::create($data);
+
+    return redirect()->route('produk.index')->with('success', 'Produk created successfully.');
+}
     /**
      * Display the specified resource.
      */

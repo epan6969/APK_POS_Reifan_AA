@@ -22,6 +22,7 @@ class StoreRequest extends FormRequest
             'email' => 'required|email|unique:users,email',
             'password' => 'required|min:8',
             'role_id' => 'required|exists:roles,id'
+            
         ];
     }
 
