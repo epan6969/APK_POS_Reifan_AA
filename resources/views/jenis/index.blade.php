@@ -5,14 +5,17 @@
 @section('content')
 
     @include('layouts.navbar')
+    
 
     <div class="container mt-4">
 
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2>Data Jenis Produk</h2>
-            <a href="{{ route('jenis.create') }}" class="btn btn-primary">
-                + Tambah Jenis
-            </a>
+        <a href="{{ route('jenis.create') }}"
+                    class="btn rounded-pill px-4 py-2 fw-semibold text-white"
+                    style="background:#000000;">
+                    <i class="bi bi-plus-lg"></i> Tambah Jenis
+                </a>
         </div>
 
         

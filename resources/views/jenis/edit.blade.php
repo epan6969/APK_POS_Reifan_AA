@@ -5,9 +5,9 @@
 @section('content')
     <h4>Edit Jenis</h4>
 
-    <form action="{{ route('jenis.update', $produk) }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('jenis.update', $jenis->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
-        @include('jenis._form')
+        @include('jenis._formJenis')
     </form>
 @endsection

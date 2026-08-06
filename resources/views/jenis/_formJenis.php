@@ -2,7 +2,7 @@
     <label for="nama_jenis" class="form-label">Nama Jenis</label>
     <input type="text" name="nama_jenis" id="nama_jenis"
         class="form-control @error('nama_jenis') is-invalid @enderror"
-        
+       
         placeholder="Contoh: Makanan, Minuman, dll" autofocus>
   
 </div>

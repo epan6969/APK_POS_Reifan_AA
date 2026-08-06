@@ -87,12 +87,17 @@ class JenisController extends Controller
     /**
      * Hapus data jenis.
      */
-    public function destroy(Jenis $jenis)
-    {
+public function destroy($id)
+{
+    try {
+        $jenis = Jenis::findOrFail($id);
         $jenis->delete();
 
-        return redirect()
-            ->route('jenis.index')
+        return redirect()->route('jenis.index')
             ->with('success', 'Jenis berhasil dihapus.');
+    } catch (\Exception $e) {
+        return redirect()->route('jenis.index')
+            ->with('error', 'Gagal menghapus jenis: ' . $e->getMessage());
     }
+}
 }

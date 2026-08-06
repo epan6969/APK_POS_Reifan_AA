@@ -5,7 +5,8 @@
 @section('content')
 <h4>Tambah User</h4>
 
-<{{ route('admin.users.store') }} method="POST">
+<form action="{{ route('admin.users.store') }}" method="POST">
     @csrf
-@include('users._form') </form>
+    @include('users._form')
+</form>
 @endsection
