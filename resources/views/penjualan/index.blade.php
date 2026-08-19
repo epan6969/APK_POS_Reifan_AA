@@ -70,7 +70,12 @@
                                 <td>{{ $sale->metode_pembayaran }}</td>
                                 <td>{{ $sale->status }}</td>
                                 <td class="text-end pe-3">
-                                    <a href="" class="btn btn-primary btn-sm fw-semibold">Detail</a>
+                                    <a href="{{ route('penjualan.show', $sale) }}" 
+                                           class="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1"
+                                           title="Detail Penjualan">
+                                           
+                                            <span>Detail</span>
+                                        </a>
                                     @can('update', $sale)
                                         <a href="{{ route('penjualan.edit', $sale) }}"
                                             class="btn btn-warning btn-sm text-white fw-semibold">

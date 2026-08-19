@@ -9,19 +9,29 @@
     <div class="container-fluid mt-4">
 
         {{-- Header --}}
-        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
             <div>
                 <h1 class="fw-bold mb-1">Produk</h1>
                 <p class="text-muted mb-0">Kelola daftar produk dan stok toko Anda.</p>
             </div>
+            
+            {{-- Tombol Tambah --}}
+            <div class="d-flex gap-2">
+                {{-- 1. Tombol Tambah Jenis --}}
+                    <a href="{{ route('jenis.create') }}"
+                    class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold">
+                        <i class="bi bi-plus-lg"></i> Tambah Jenis
+                    </a>
 
-            @can('create', \App\Models\Produk::class)
-                <a href="{{ route('produk.create') }}"
-                    class="btn rounded-pill px-4 py-2 fw-semibold text-white"
-                    style="background:#000000;">
-                    <i class="bi bi-plus-lg"></i> Tambah Produk
-                </a>
-            @endcan
+                {{-- 2. Tombol Tambah Produk --}}
+                @can('create', \App\Models\Produk::class)
+                    <a href="{{ route('produk.create') }}"
+                       class="btn rounded-pill px-4 py-2 fw-semibold text-white"
+                       style="background:#000000;">
+                        <i class="bi bi-plus-lg"></i> Tambah Produk
+                    </a>
+                @endcan
+            </div>
         </div>
 
         {{-- Search --}}
@@ -90,27 +100,27 @@
                                             </span>
                                         @endif
                                     </td>
- <td class="text-end pe-3">
-    <div class="d-flex gap-2 justify-content-end">
-        @can('update', $product)
-            <a href="{{ route('produk.edit', $product) }}"
-                class="btn btn-warning btn-sm  text-black">
-                Edit
-            </a>
-        @endcan
+                                    <td class="text-end pe-3">
+                                        <div class="d-flex gap-2 justify-content-end">
+                                            @can('update', $product)
+                                                <a href="{{ route('produk.edit', $product) }}"
+                                                   class="btn btn-warning btn-sm text-black">
+                                                    Edit
+                                                </a>
+                                            @endcan
 
-        @can('delete', $product)
-            <form action="{{ route('produk.destroy', $product) }}" method="POST" class="d-inline"
-                onsubmit="return confirm('Apakah anda yakin akan menghapus produk ini?')">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="btn btn-danger btn-sm text-white">
-                    Hapus
-                </button>
-            </form>
-        @endcan
-    </div>
-</td>
+                                            @can('delete', $product)
+                                                <form action="{{ route('produk.destroy', $product) }}" method="POST" class="d-inline"
+                                                      onsubmit="return confirm('Apakah anda yakin akan menghapus produk ini?')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger btn-sm text-white">
+                                                        Hapus
+                                                    </button>
+                                                </form>
+                                            @endcan
+                                        </div>
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>

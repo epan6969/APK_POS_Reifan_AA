@@ -11,11 +11,7 @@
 
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2>Data Jenis Produk</h2>
-        <a href="{{ route('jenis.create') }}"
-                    class="btn rounded-pill px-4 py-2 fw-semibold text-white"
-                    style="background:#000000;">
-                    <i class="bi bi-plus-lg"></i> Tambah Jenis
-                </a>
+ 
         </div>
 
         
@@ -44,18 +40,10 @@
                         <td>{{ $loop->iteration + ($jenis->currentPage() - 1) * $jenis->perPage() }}</td>
                         <td>{{ $item->nama_jenis }}</td>
                         <td>
-                            <a href="{{ route('jenis.edit', $item->id) }}" class="btn btn-sm btn-warning">
+                           <a href="{{ route('jenis.edit', $item->id) }}" class="btn btn-sm btn-warning d-inline-flex align-items-center justify-content-center">
                                 Edit
                             </a>
 
-                            <form action="{{ route('jenis.destroy', $item->id) }}" method="POST" class="d-inline"
-                                onsubmit="return confirm('Yakin ingin menghapus jenis ini?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-danger">
-                                    Hapus
-                                </button>
-                            </form>
                         </td>
                     </tr>
                 @empty
