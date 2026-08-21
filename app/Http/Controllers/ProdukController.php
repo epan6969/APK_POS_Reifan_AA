@@ -85,11 +85,13 @@ class ProdukController extends Controller
      * Show the form for editing the specified resource.
      */
     public function edit(Produk $produk)
-    {
-        $this->authorize('update', $produk);
+{
+    $this->authorize('update', $produk);
 
-        return view('produk.edit', compact('produk'));
-    }
+    $jenis = Jenis::all();
+
+    return view('produk.edit', compact('produk', 'jenis'));
+}
 
     /**
      * Update the specified resource in storage.
@@ -125,8 +127,7 @@ class ProdukController extends Controller
 
         $produk->update($data);
 
-        return redirect()->route('produk.edit', $produk)
-    ->with('success', 'Produk updated successfully.');
+       return redirect()->route('produk.index')->with('success', 'Produk updated successfully.');
     }
 
     /**

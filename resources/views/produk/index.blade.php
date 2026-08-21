@@ -62,6 +62,7 @@
                             <tr class="table-dark">
                                 <th class="ps-3">#</th>
                                 <th>Foto</th>
+                                <th>Nama Jenis</th>
                                 <th>Nama</th>
                                 <th class="text-end">Harga Beli</th>
                                 <th class="text-end">Harga Jual</th>
@@ -82,6 +83,7 @@
                                              style="object-fit: cover;"
                                              alt="{{ $product->nama }}">
                                     </td>
+                                    <td class="fw-semibold">{{ $product->jenis?->nama_jenis ?? '-' }}</td>
                                     <td class="fw-semibold">{{ $product->nama }}</td>
                                     <td class="text-end">Rp {{ number_format($product->harga_beli) }}</td>
                                     <td class="text-end">Rp {{ number_format($product->harga_jual) }}</td>

@@ -17,23 +17,28 @@
         <li class="nav-item">
           <a class="nav-link {{ Request::is('admin/users') ? 'active' : '' }}" href="{{ route('admin.users') }}">Users</a>
         </li>
+         <li class="nav-item">
+          <a class="nav-link {{ Request::is('jenis') ? 'active' : '' }}" href="{{ route('jenis.index') }}">Jenis</a>
+        </li>
+     
         <li class="nav-item">
           <a class="nav-link {{ Request::is('produk') ? 'active' : '' }}" href="{{ route('produk.index') }}">Produk</a>
         </li>
         <li class="nav-item">
           <a class="nav-link {{ Request::is('penjualan') ? 'active' : '' }}" href="{{ route('penjualan.index') }}">Penjualan</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link {{ Request::is('jenis') ? 'active' : '' }}" href="{{ route('jenis.index') }}">Jenis</a>
+        </ul>
+    
+         <li class="">
+          <a class="nav-link text-xxl-end" href="https://youtu.be/dQw4w9WgXcQ?si=MKE7HdSXiKBQxh4D" target="_blank ">JANGAN DI KLIK!!!</a>
         </li>
-      </ul>
-
       <div class="dropdown user-chip">
-         
+
           <span class="avatar-dot">{{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}</span>
           {{ auth()->user()->name ?? 'User' }}
       </div>
-      <li>
+      
+
             <form action="{{ route('logout') }}" method="POST" class="px-1">
               @csrf
               <button class="dropdown-item text-danger" type="submit">Logout</button>

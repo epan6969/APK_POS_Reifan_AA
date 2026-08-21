@@ -2,13 +2,14 @@
 
 @section('title', 'POS')
 
+  
 @section('content')
     @if (session('errors'))
         <div class="alert alert-danger">
             {{ session('errors') }}
         </div>
     @endif
-
+ 
     <h4 class="mb-3">
         {{ $mode == 'edit' ? 'Edit Penjualan' : 'Tambah Penjualan' }}
     </h4>
