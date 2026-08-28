@@ -30,7 +30,7 @@
         </ul>
     
          <li class="">
-          <a class="nav-link text-xxl-end" href="https://youtu.be/dQw4w9WgXcQ?si=MKE7HdSXiKBQxh4D" target="_blank ">JANGAN DI KLIK!!!</a>
+          <a class="nav-link text-xxl-end" href="https://youtu.be/dQw4w9WgXcQ?si=MKE7HdSXiKBQxh4D" target="_blank ">JANGAN DI KLIK!!!a</a>
         </li>
       <div class="dropdown user-chip">
 
