@@ -1,8 +1,10 @@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 <nav class="navbar navbar-expand-lg navbar-pos">
   <div class="container-fluid px-4">
     <a class="navbar-brand" href="{{ route('dashboard') }}">
       <span class="brand-mark">Pos</span>
-      <span class="brand-text">Point  <strong>Of</strong> Sale</span>
+      <span class="brand-text">Point <strong>Of</strong> Sale</span>
     </a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -17,33 +19,31 @@
         <li class="nav-item">
           <a class="nav-link {{ Request::is('admin/users') ? 'active' : '' }}" href="{{ route('admin.users') }}">Users</a>
         </li>
-         <li class="nav-item">
+        <li class="nav-item">
           <a class="nav-link {{ Request::is('jenis') ? 'active' : '' }}" href="{{ route('jenis.index') }}">Jenis</a>
         </li>
-     
         <li class="nav-item">
           <a class="nav-link {{ Request::is('produk') ? 'active' : '' }}" href="{{ route('produk.index') }}">Produk</a>
         </li>
         <li class="nav-item">
           <a class="nav-link {{ Request::is('penjualan') ? 'active' : '' }}" href="{{ route('penjualan.index') }}">Penjualan</a>
         </li>
-        </ul>
-    
-         <li class="">
-          <a class="nav-link text-xxl-end" href="https://youtu.be/dQw4w9WgXcQ?si=MKE7HdSXiKBQxh4D" target="_blank ">JANGAN DI KLIK!!!a</a>
-        </li>
-      <div class="dropdown user-chip">
+        
+      </ul>
+     
 
+      <ul class="navbar-nav align-items-lg-center gap-lg-2">
+        <li class="nav-item d-flex align-items-center user-chip">
           <span class="avatar-dot">{{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}</span>
-          {{ auth()->user()->name ?? 'User' }}
-      </div>
-      
-
-            <form action="{{ route('logout') }}" method="POST" class="px-1">
-              @csrf
-              <button class="dropdown-item text-danger" type="submit">Logout</button>
-            </form>
-          </li>
+          <span>{{ auth()->user()->name ?? 'User' }}</span>
+        </li>
+        <li class="nav-item">
+          <form action="{{ route('logout') }}" method="POST" class="px-1 mt-2 mt-lg-0">
+            @csrf
+            <button class="btn btn-sm btn-outline-danger w-100" type="submit">Logout</button>
+          </form>
+        </li>
+      </ul>
     </div>
   </div>
 </nav>
@@ -105,21 +105,18 @@
     filter: invert(1);
   }
 
+  .navbar-pos .navbar-collapse {
+    background: #1c2b2b;
+  }
+
   .user-chip {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
     background: #26362f;
     color: #e6ece9;
     border: 1px solid #3a4b48;
     border-radius: 999px;
-    padding: 0.3rem 0.85rem 0.3rem 0.35rem;
+    padding: 0.3rem 0.85rem;
     font-size: 0.9rem;
-  }
-
-  .user-chip:hover, .user-chip:focus {
-    background: #2e4038;
-    color: #fff;
+    gap: 0.5rem;
   }
 
   .avatar-dot {
@@ -132,10 +129,23 @@
     border-radius: 50%;
     font-size: 0.75rem;
     font-weight: 700;
+    flex-shrink: 0;
   }
 
   @media (max-width: 991.98px) {
-    .navbar-pos .nav-link.active { border-bottom: none; border-left: 3px solid #6fd7a8; padding-left: 0.7rem; }
-    .user-chip { margin-top: 0.6rem; }
+    .navbar-pos .navbar-collapse {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+    }
+    .navbar-pos .nav-link.active {
+      border-bottom: none;
+      border-left: 3px solid #6fd7a8;
+      padding-left: 0.7rem;
+    }
+    .user-chip {
+      margin-top: 0.6rem;
+      width: fit-content;
+    }
   }
 </style>
