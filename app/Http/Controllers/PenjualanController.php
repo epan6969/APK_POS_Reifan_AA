@@ -112,17 +112,24 @@ public function update(Request $request, Penjualan $penjualan)
     // 🔄 Hitung ulang total (anti manipulasi)
     $total = $penjualan->itemPenjualan()->sum('subtotal');
 
-    // ⚠️ Cek uang pelanggan kurang
-    if ($request->jumlah_dibayar < $total) {
-        return back()->with('errors', 'Uang pelanggan kurang! Total belanja Rp ' . number_format($total, 0, ',', '.') . ', diterima Rp ' . number_format($request->jumlah_dibayar, 0, ',', '.'));
+    // 💳 QRIS selalu dianggap pas (uang tidak dipercaya dari request)
+    if ($request->payment_method === 'QRIS') {
+        $jumlahDibayar = $total;
+    } else {
+        $jumlahDibayar = $request->jumlah_dibayar;
+
+        // ⚠️ Cek uang pelanggan kurang (khusus CASH)
+        if ($jumlahDibayar < $total) {
+            return back()->with('errors', 'Uang pelanggan kurang! Total belanja Rp ' . number_format($total, 0, ',', '.') . ', diterima Rp ' . number_format($jumlahDibayar, 0, ',', '.'));
+        }
     }
 
-    DB::transaction(function () use ($penjualan, $request, $total) {
+    DB::transaction(function () use ($penjualan, $request, $total, $jumlahDibayar) {
         $penjualan->update([
             'metode_pembayaran' => $request->payment_method,
             'total_pembayaran'  => $total,
-            'jumlah_dibayar'    => $request->jumlah_dibayar,
-            'kembalian'         => $request->jumlah_dibayar - $total,
+            'jumlah_dibayar'    => $jumlahDibayar,
+            'kembalian'         => $jumlahDibayar - $total,
             'status'            => 'COMPLETED',
         ]);
     });

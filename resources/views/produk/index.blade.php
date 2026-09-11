@@ -14,7 +14,9 @@
                 <h1 class="fw-bold mb-1">Produk</h1>
                 <p class="text-muted mb-0">Kelola daftar produk dan stok toko Anda.</p>
             </div>
-            
+        
+ 
+    @if(auth()->user()->role === 'admin' || auth()->user()->role_id == 1)
             {{-- Tombol Tambah --}}
             <div class="d-flex gap-2">
                 {{-- 1. Tombol Tambah Jenis --}}
@@ -22,7 +24,8 @@
                     class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold">
                         <i class="bi bi-plus-lg"></i> Tambah Jenis
                     </a>
-
+      
+    @endif
                 {{-- 2. Tombol Tambah Produk --}}
                 @can('create', \App\Models\Produk::class)
                     <a href="{{ route('produk.create') }}"

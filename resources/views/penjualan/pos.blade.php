@@ -127,17 +127,28 @@
                     @csrf
                     @method('PUT')
 
-                    <select name="payment_method" class="form-select pos-select mb-2" required>
+                    <select name="payment_method" id="payment_method" class="form-select pos-select mb-2"
+                        onchange="toggleMetodePembayaran()" required>
                         <option value="">Pilih Pembayaran</option>
                         <option value="CASH">Cash</option>
                         <option value="QRIS">QRIS</option>
                     </select>
 
-                    <input type="number" name="jumlah_dibayar" id="jumlah_dibayar"
-                        class="form-control pos-select mb-2"
-                        placeholder="Uang diterima dari pelanggan"
-                        min="{{ $sale->total_pembayaran }}"
-                        oninput="hitungKembalian()" required>
+                    {{-- ===== Bagian CASH ===== --}}
+                    <div id="cash-section">
+                        <input type="number" name="jumlah_dibayar" id="jumlah_dibayar"
+                            class="form-control pos-select mb-2"
+                            placeholder="Uang diterima dari pelanggan"
+                            min="{{ $sale->total_pembayaran }}"
+                            oninput="hitungKembalian()">
+                    </div>
+
+                    {{-- ===== Bagian QRIS ===== --}}
+                    <div id="qris-section" class="text-center mb-2" style="display:none;">
+                        <img src="{{ asset('storage/tako.png') }}" alt="QR Code Pembayaran"
+                            class="img-fluid" style="max-width:200px;">
+                        <p class="text-muted small mt-2 mb-0">Scan QR di atas untuk membayar</p>
+                    </div>
 
                     <div class="d-flex justify-content-between mb-2 small">
                         <span class="text-muted">Kembalian:</span>
@@ -165,6 +176,27 @@
                 <script>
                     const totalBelanja = {{ $sale->total_pembayaran }};
 
+                    function toggleMetodePembayaran() {
+                        const metode = document.getElementById('payment_method').value;
+                        const cashSection = document.getElementById('cash-section');
+                        const qrisSection = document.getElementById('qris-section');
+                        const inputDibayar = document.getElementById('jumlah_dibayar');
+
+                        if (metode === 'QRIS') {
+                            // Uang otomatis dianggap pas, tidak perlu input manual
+                            cashSection.style.display = 'none';
+                            qrisSection.style.display = 'block';
+                            inputDibayar.value = totalBelanja;
+                            inputDibayar.removeAttribute('required');
+                        } else {
+                            cashSection.style.display = 'block';
+                            qrisSection.style.display = 'none';
+                            inputDibayar.value = '';
+                            inputDibayar.setAttribute('required', 'required');
+                        }
+                        hitungKembalian();
+                    }
+
                     function hitungKembalian() {
                         const dibayar = parseFloat(document.getElementById('jumlah_dibayar').value) || 0;
                         const kembalian = dibayar - totalBelanja;
@@ -180,11 +212,19 @@
                     }
 
                     function validasiCheckout() {
+                        const metode = document.getElementById('payment_method').value;
                         const dibayar = parseFloat(document.getElementById('jumlah_dibayar').value) || 0;
-                        if (dibayar < totalBelanja) {
+
+                        if (metode === '') {
+                            alert('Pilih metode pembayaran terlebih dahulu!');
+                            return false;
+                        }
+
+                        if (metode === 'CASH' && dibayar < totalBelanja) {
                             alert('Uang yang dibayarkan kurang dari total belanja!');
                             return false;
                         }
+
                         return confirm('Yakin ingin checkout ?');
                     }
                 </script>

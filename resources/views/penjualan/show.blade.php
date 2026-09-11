@@ -91,6 +91,16 @@
                     </table>
                 </div>
 
+                
+
+                @if (strtoupper($sale->metode_pembayaran ?? '') === 'QRIS')
+                    <div class="text-center mb-4">
+                        <img src="{{ asset('storage/tako.png') }}" alt="QR Code Pembayaran"
+                            class="img-fluid" style="max-width:180px;">
+                        <p class="text-muted small mt-2 mb-0">Dibayar via QRIS</p>
+                    </div>
+                @endif
+
                 {{-- Summary & Pembayaran --}}
                 <div class="row justify-content-end w-100 m-0">
                     <div class="pos-summary-box">
@@ -304,4 +314,4 @@
     }
 </style>
 
-@endsection
+@endsection     
