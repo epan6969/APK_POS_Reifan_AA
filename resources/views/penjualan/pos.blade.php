@@ -3,6 +3,8 @@
 @section('title', 'POS')
 
 @section('content')
+ @include('layouts.navbar')
+
 
 @if (session('errors'))
     <div class="alert pos-alert py-2 px-3 mb-3">
@@ -121,15 +123,26 @@
                 <div class="pos-total-value">Rp {{ number_format($sale->total_pembayaran) }}</div>
 
                 <form method="POST" action="{{ route('penjualan.update', $sale->id) }}"
-                    onsubmit="return confirm('Yakin ingin checkout ?')" class="mb-2">
+                    onsubmit="return validasiCheckout()" class="mb-2">
                     @csrf
                     @method('PUT')
 
-                    <select name="payment_method" class="form-select pos-select mb-2">
+                    <select name="payment_method" class="form-select pos-select mb-2" required>
                         <option value="">Pilih Pembayaran</option>
                         <option value="CASH">Cash</option>
                         <option value="QRIS">QRIS</option>
                     </select>
+
+                    <input type="number" name="jumlah_dibayar" id="jumlah_dibayar"
+                        class="form-control pos-select mb-2"
+                        placeholder="Uang diterima dari pelanggan"
+                        min="{{ $sale->total_pembayaran }}"
+                        oninput="hitungKembalian()" required>
+
+                    <div class="d-flex justify-content-between mb-2 small">
+                        <span class="text-muted">Kembalian:</span>
+                        <span id="kembalian-tampil" class="fw-bold">Rp 0</span>
+                    </div>
 
                     <button class="btn-pos-checkout {{ $sale->status === 'COMPLETED' ? 'disabled' : '' }}">
                         Checkout
@@ -148,6 +161,33 @@
                         </button>
                     </form>
                 @endcan
+
+                <script>
+                    const totalBelanja = {{ $sale->total_pembayaran }};
+
+                    function hitungKembalian() {
+                        const dibayar = parseFloat(document.getElementById('jumlah_dibayar').value) || 0;
+                        const kembalian = dibayar - totalBelanja;
+                        const tampil = document.getElementById('kembalian-tampil');
+
+                        if (kembalian < 0) {
+                            tampil.innerText = '-Rp ' + Math.abs(kembalian).toLocaleString('id-ID');
+                            tampil.classList.add('text-danger');
+                        } else {
+                            tampil.innerText = 'Rp ' + kembalian.toLocaleString('id-ID');
+                            tampil.classList.remove('text-danger');
+                        }
+                    }
+
+                    function validasiCheckout() {
+                        const dibayar = parseFloat(document.getElementById('jumlah_dibayar').value) || 0;
+                        if (dibayar < totalBelanja) {
+                            alert('Uang yang dibayarkan kurang dari total belanja!');
+                            return false;
+                        }
+                        return confirm('Yakin ingin checkout ?');
+                    }
+                </script>
             </div>
         </div>
     </div>

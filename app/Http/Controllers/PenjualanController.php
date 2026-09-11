@@ -94,10 +94,11 @@ class PenjualanController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function update(Request $request, Penjualan $penjualan)
+public function update(Request $request, Penjualan $penjualan)
 {
     $request->validate([
-        'payment_method' => 'required|in:CASH,QRIS'
+        'payment_method' => 'required|in:CASH,QRIS',
+        'jumlah_dibayar' => 'required|numeric|min:0',
     ]);
 
     if ($penjualan->status !== 'OPEN') {
@@ -108,22 +109,27 @@ class PenjualanController extends Controller
         return back()->with('errors', 'Keranjang masih kosong');
     }
 
-    DB::transaction(function () use ($penjualan, $request) {
+    // 🔄 Hitung ulang total (anti manipulasi)
+    $total = $penjualan->itemPenjualan()->sum('subtotal');
 
-        // 🔄 Hitung ulang total (anti manipulasi)
-        $total = $penjualan->itemPenjualan()->sum('subtotal');
+    // ⚠️ Cek uang pelanggan kurang
+    if ($request->jumlah_dibayar < $total) {
+        return back()->with('errors', 'Uang pelanggan kurang! Total belanja Rp ' . number_format($total, 0, ',', '.') . ', diterima Rp ' . number_format($request->jumlah_dibayar, 0, ',', '.'));
+    }
 
+    DB::transaction(function () use ($penjualan, $request, $total) {
         $penjualan->update([
             'metode_pembayaran' => $request->payment_method,
             'total_pembayaran'  => $total,
-            'status'            => 'COMPLETED'
+            'jumlah_dibayar'    => $request->jumlah_dibayar,
+            'kembalian'         => $request->jumlah_dibayar - $total,
+            'status'            => 'COMPLETED',
         ]);
     });
 
     return redirect()
         ->route('penjualan.index')
         ->with('success', 'Transaksi berhasil diselesaikan');
-    
 }
 
     /**

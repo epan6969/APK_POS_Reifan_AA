@@ -113,6 +113,20 @@
                             </span>
                         </div>
 
+                        <hr class="my-2 text-muted opacity-25">
+
+                        <!-- Baris 3: Uang Dibayar -->
+                        <div class="d-flex justify-content-between align-items-center mb-2 small">
+                            <span class="text-muted">Uang Dibayar:</span>
+                            <span class="fw-semibold">Rp {{ number_format($sale->jumlah_dibayar ?? 0, 0, ',', '.') }}</span>
+                        </div>
+
+                        <!-- Baris 4: Kembalian -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Kembalian:</span>
+                            <span class="fw-bold">Rp {{ number_format($sale->kembalian ?? 0, 0, ',', '.') }}</span>
+                        </div>
+
                     </div>
                 </div>
             </div>
