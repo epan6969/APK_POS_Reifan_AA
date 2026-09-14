@@ -67,7 +67,7 @@
                                 <th>Foto</th>
                                 <th>Nama Jenis</th>
                                 <th>Nama</th>
-                                <th class="text-end">Harga Beli</th>
+                                <th class="text-end">Harga Modal</th>
                                 <th class="text-end">Harga Jual</th>
                                 <th class="text-end">Stok</th>
                                 <th class="text-end pe-3">Aksi</th>

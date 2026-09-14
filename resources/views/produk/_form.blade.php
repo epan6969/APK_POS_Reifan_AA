@@ -65,7 +65,7 @@
 
         <div class="row g-3 mb-3">
             <div class="col-md-4">
-                <label class="form-label fw-semibold">Harga Beli</label>
+                <label class="form-label fw-semibold">Harga Modal</label>
                 <div class="input-group">
                     <span class="input-group-text rounded-start-3">Rp</span>
                     <input type="number" name="purchase_price"

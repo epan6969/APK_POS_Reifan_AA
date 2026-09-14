@@ -3,8 +3,8 @@
 <nav class="navbar navbar-expand-lg navbar-pos">
   <div class="container-fluid px-4">
     <a class="navbar-brand" href="{{ route('dashboard') }}">
-      <span class="brand-mark">Pos</span>
-      <span class="brand-text">Point <strong>Of</strong> Sale</span>
+      <span class="brand-mark"></span>
+      <span class="brand-text">restoran makanan</span>
     </a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -31,14 +31,18 @@
           <a class="nav-link {{ Request::is('penjualan') ? 'active' : '' }}" href="{{ route('penjualan.index') }}">Penjualan</a>
         </li>
         
-      </ul>
+      </ul> 
      
-
+      <li class="nav-item">
+          <a class="nav-link {{ Request::is('tentang') ? 'active' : '' }}" href="{{ route('tentang.index') }}">Tentang</a>
+        </li>
       <ul class="navbar-nav align-items-lg-center gap-lg-2">
         <li class="nav-item d-flex align-items-center user-chip">
           <span class="avatar-dot">{{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 1)) }}</span>
           <span>{{ auth()->user()->name ?? 'User' }}</span>
+         
         </li>
+        
         <li class="nav-item">
           <form action="{{ route('logout') }}" method="POST" class="px-1 mt-2 mt-lg-0">
             @csrf

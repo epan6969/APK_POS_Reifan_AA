@@ -12,3 +12,20 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+.menu-card {
+    position: relative;
+    width: fit-content;
+    margin-left: auto;
+}
+
+.menu-card img {
+    display: block;
+    max-width: 100%;
+}
+
+.menu-card p {
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+}

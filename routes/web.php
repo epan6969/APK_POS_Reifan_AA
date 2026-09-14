@@ -36,6 +36,9 @@ Route::middleware('auth')->group(function () {
         Route::resource('jenis', JenisController::class)->parameters([
     'jenis' => 'jenis'
 ]);
+Route::get('/tentang', function () {
+    return view('tentang.index');
+})->name('tentang.index');
         
     });
 }); // ← tambahkan ini untuk nutup group auth
