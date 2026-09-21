@@ -4,25 +4,9 @@
 
 @section('content')
     @include('layouts.navbar')
-
     <main class="py-4">
         <h1>Tentang Toko</h1>
         <p>Selamat datang di aplikasi kasir restoran makanan.</p>
-        <h4>INI MENU YANG KAMI SAJIKAN</h4>
-        <br>
-    <div class="menu-card">
-        <img src="{{ asset('storage/products/HZUNsGubkyZ4JKsm46Mh5UZfuWIVEPJT2sxZZtsD.jpg') }}" alt="Menu 1">
-        <p>Mie Ayam</p>
-    </div>
-    <div class="menu-card">
-        <img src="{{ asset('storage/products/l0YMTFqltpBKPbZa5B783SJHDjSdmASOXVPkpIyb.jpg') }}" alt="Menu 1">
-        <p>Bakso</p>
-    </div>
-    <div class="menu-card">
-        <img src="{{ asset('storage/products/liKlhUkBYffJjg6MPkRJRQNmiaMS8HEACiHpua6k.jpg') }}" alt="Menu 1">
-        <p>Jus Mangga</p>
-    </div>
-
         <section class="mt-4" aria-labelledby="lokasi-toko">
             <h2 id="lokasi-toko" class="h4">INI ALAMAT KAMI</h2>
             <a

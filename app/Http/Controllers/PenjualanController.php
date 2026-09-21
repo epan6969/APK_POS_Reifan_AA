@@ -19,6 +19,7 @@ class PenjualanController extends Controller
     {
         $user = Auth::user();
         $keyword = $request->input('search');
+        $tanggal = $request->input('tanggal');
 
         $sales = Penjualan::query()
 
@@ -32,6 +33,11 @@ class PenjualanController extends Controller
                 $query->whereHas('user', function ($q) use ($keyword) {
                     $q->where('name', 'like', '%' . $keyword . '%');
                 });
+            })
+
+            // Filter tanggal transaksi
+            ->when($tanggal, function ($query) use ($tanggal) {
+                $query->whereDate('created_at', $tanggal);
             })
 
             ->latest()

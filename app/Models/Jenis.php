@@ -18,7 +18,7 @@ class Jenis extends Model
 
     public function produk()
     {
-        return $this->hasMany(Produk::class, 'produk_id');
+        return $this->hasMany(Produk::class, 'jenis_id');
     }
 
     public function user()

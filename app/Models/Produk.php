@@ -31,8 +31,7 @@ class Produk extends Model
     
      public function jenis()
         {
-            return $this->belongsTo(Jenis::class, 'produk_id');
-            
+            return $this->belongsTo(Jenis::class, 'jenis_id');
         }
     
 }

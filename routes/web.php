@@ -30,6 +30,10 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:admin,kasir')->group(function () {
+        Route::get('/qris-image', function () {
+            return response()->file(storage_path('products/tako.png'));
+        })->name('qris.image');
+
         Route::resource('/produk', ProdukController::class);
         Route::resource('/penjualan', PenjualanController::class);
         Route::resource('/itempenjualan', ItemPenjualanController::class);

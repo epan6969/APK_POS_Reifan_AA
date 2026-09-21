@@ -28,18 +28,21 @@
 
         {{-- Search --}}
         <form action="{{ route('penjualan.index') }}" method="GET" class="mb-4">
-            <div class="input-group rounded-3 border" style="max-width: 400px; overflow: hidden;">
-                <span class="input-group-text bg-white border-0">
-                    <i class="bi bi-search text-muted"></i>
-                </span>
-                <input
-                    type="text"
-                    name="search"
-                    value="{{ request()->search }}"
-                    class="form-control border-0 shadow-none"
-                    placeholder="Cari penjualan..."
-                >
-                <button class="btn btn-light border-0 fw-semibold" type="submit">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                
+                <div class="input-group rounded-3 border" style="max-width: 220px; overflow: hidden;">
+                    <span class="input-group-text bg-white border-0">
+                        <i class="bi bi-calendar3 text-muted"></i>
+                    </span>
+                    <input
+                        type="date"
+                        name="tanggal"
+                        value="{{ request()->tanggal }}"
+                        class="form-control border-0 shadow-none"
+                        aria-label="Tanggal transaksi"
+                    >
+                </div>
+                <button class="btn btn-dark fw-semibold" type="submit">
                     Cari
                 </button>
             </div>
@@ -52,7 +55,7 @@
                     <thead>
                         <tr class="table-dark">
                             <th scope="col" class="ps-3">No</th>
-                            <th scope="col">Tanggal Transaksi</th>
+                          
                             <th scope="col">Kasir</th>
                             <th scope="col">Total Pembayaran</th>
                             <th scope="col">Metode Pembayaran</th>
@@ -64,7 +67,7 @@
                         @forelse($sales as $sale)
                             <tr>
                                 <td class="ps-3">{{ $sales->firstItem() + $loop->index }}</td>
-                                <td>{{ $sale->created_at->format('d-m-Y H:i:s') }}</td>
+                                
                                 <td>{{ $sale->user->name }}</td>
                                 <td>Rp. {{ number_format($sale->total_pembayaran) }}</td>
                                 <td>{{ $sale->metode_pembayaran }}</td>
@@ -98,7 +101,7 @@
                         @empty
                             <tr>
                                 <td colspan="7" class="text-center py-4 text-muted">
-                                    Data Tidak Ditemukan
+                                    Transaksi Tidak Ditemukan
                                 </td>
                             </tr>
                         @endforelse

@@ -23,6 +23,7 @@ class DashboardController extends Controller
     'produkStokRendah' => $this->stokService->produkStokRendah(),
     'produkStokHabis'  => $this->stokService->produkStokHabis(),
     'produkTerlaris'   => $this->laporanService->produkTerlaris(), // ← tambahkan ini
+    'transaksiKalender' => $this->laporanService->transaksiKalender(),
 ]);
 }
 }

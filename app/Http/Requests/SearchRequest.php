@@ -23,7 +23,8 @@ class SearchRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'search' => 'nullable|string|max:100'
+            'search' => 'nullable|string|max:100',
+            'tanggal' => 'nullable|date_format:Y-m-d',
         ];
     }
 }

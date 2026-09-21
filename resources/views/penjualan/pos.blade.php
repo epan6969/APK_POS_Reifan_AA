@@ -145,7 +145,7 @@
 
                     {{-- ===== Bagian QRIS ===== --}}
                     <div id="qris-section" class="text-center mb-2" style="display:none;">
-                        <img src="{{ asset('storage/products/tako.png') }}" alt="QR Code Pembayaran"
+                        <img src="{{ route('qris.image') }}" alt="QR Code Pembayaran"
                             class="img-fluid" style="max-width:200px;">
                         <p class="text-muted small mt-2 mb-0">Scan QR di atas untuk membayar</p>
                     </div>

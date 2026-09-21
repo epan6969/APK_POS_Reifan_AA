@@ -78,7 +78,7 @@
                         @empty
                             <tr>
                                 <td colspan="5" class="text-center py-4 text-muted">
-                                    Tidak ada data user.
+                                   user tidak tersedia.
                                 </td>
                             </tr>
                         @endforelse

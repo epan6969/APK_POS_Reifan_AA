@@ -58,7 +58,8 @@
                     <table class="table table-borderless align-middle pos-items-table">
                         <thead>
                             <tr>
-                                <th class="ps-3" style="width: 50%;">Produk</th>
+                                <th class="ps-3" style="width: 40%;">Produk</th>
+                                <th class="text-center">Jenis</th>
                                 <th class="text-center">Harga</th>
                                 <th class="text-center">Qty</th>
                                 <th class="text-end pe-3">Subtotal</th>
@@ -69,6 +70,9 @@
                                 <tr class="border-bottom">
                                     <td class="ps-3">
                                         <div class="fw-semibold text-dark">{{ $item->produk->nama ?? 'Produk Dihapus' }}</div>
+                                    </td>
+                                    <td class="text-center text-muted small">
+                                        {{ $item->produk?->jenis?->nama_jenis ?? '-' }}
                                     </td>
                                     <td class="text-center text-muted small">
                                         Rp {{ number_format($item->produk->harga_jual ?? ($item->subtotal / max($item->kuantitas, 1)), 0, ',', '.') }}
@@ -95,7 +99,7 @@
 
                 @if (strtoupper($sale->metode_pembayaran ?? '') === 'QRIS')
                     <div class="text-center mb-4">
-                        <img src="{{ asset('storage/products/tako.png') }}" alt="QR Code Pembayaran"
+                        <img src="{{ route('qris.image') }}" alt="QR Code Pembayaran"
                             class="img-fluid" style="max-width:180px;">
                         <p class="text-muted small mt-2 mb-0">Dibayar via QRIS</p>
                     </div>
